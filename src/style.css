@@ -19,7 +19,8 @@
 }
 
 body {
-    margin: 0
+    margin: 0;
+    background: linear-gradient(180deg, #e7f2f8 0%, #f4f7f9 260px)
 }
 
 button,
@@ -89,8 +90,10 @@ small {
     position: sticky;
     top: 0;
     z-index: 15;
-    background: #fff;
-    border-bottom: 1px solid var(--line)
+    background: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #cfe0eb;
+    box-shadow: 0 2px 12px rgba(7, 46, 80, .05)
 }
 
 .header-inner {
@@ -116,7 +119,8 @@ small {
 .brand img {
     width: 49px;
     height: 48px;
-    object-fit: contain
+    object-fit: contain;
+    clip-path: inset(2% 3% 2% 3%)
 }
 
 .brand b {
@@ -160,6 +164,17 @@ small {
 
 .icon-btn:hover {
     background: #eaf1f6
+}
+
+.offline-pill {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 99px;
+    background: #fff5df;
+    color: #8b5c13;
+    border: 1px solid #f0d7a0;
+    white-space: nowrap
 }
 
 .lang {
@@ -481,11 +496,17 @@ small {
 .category>div {
     width: 100%;
     height: 66px;
-    background: radial-gradient(circle, #fff 45%, #ebf1f5 100%);
-    border: 1px solid #dce6ec;
+    background: radial-gradient(circle, #fff 45%, #ebf2f7 100%);
+    border: 1px solid #cfe0eb;
     border-radius: 13px;
     overflow: hidden;
-    padding: 4px
+    padding: 4px;
+    transition: border-color .2s, box-shadow .2s
+}
+
+.category:hover>div {
+    border-color: #79bfd8;
+    box-shadow: 0 4px 12px rgba(12, 131, 161, .12)
 }
 
 .category img {
@@ -503,9 +524,10 @@ small {
     display: flex;
     align-items: center;
     gap: 11px;
-    border: 1px solid #d6e5eb;
+    border: 1px solid #c5dde8;
     border-radius: 15px;
-    background: #e8f3f5;
+    background: linear-gradient(135deg, #e3f2f6 0%, #eef6fb 100%);
+    box-shadow: 0 4px 14px rgba(12, 131, 161, .08);
     padding: 14px 11px;
     margin-top: 22px
 }
@@ -554,13 +576,14 @@ small {
     position: relative;
     background: #fff;
     border-radius: 14px;
-    border: 1px solid #dce5eb;
+    border: 1px solid #d4e3ec;
     overflow: hidden;
-    transition: box-shadow .2s
+    transition: box-shadow .2s, border-color .2s
 }
 
 .product-card:hover {
-    box-shadow: 0 5px 20px #0e38511a
+    border-color: #a8cadc;
+    box-shadow: 0 8px 22px rgba(7, 46, 80, .1)
 }
 
 .product-image {
@@ -1694,7 +1717,8 @@ small {
 }
 
 .offer-preview {
-    background: #edf4f8;
+    background: linear-gradient(135deg, #e8f3f8 0%, #f1f7fa 100%);
+    border: 1px solid #cde0ec;
     padding: 13px;
     border-radius: 11px;
     display: flex;
@@ -1705,6 +1729,30 @@ small {
 
 .offer-preview span {
     color: var(--muted)
+}
+
+.offer-presets-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 7px
+}
+
+.offer-presets-wrap small {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted)
+}
+
+.offer-presets {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap
+}
+
+.offer-presets .chip {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 8px 10px
 }
 
 .modal-open,
@@ -1785,156 +1833,107 @@ small {
     place-items: center;
     border-radius: 22px;
     overflow: hidden;
-    isolation: isolate;
-    contain: paint;
-    background:
-        repeating-linear-gradient(166deg, transparent 0 16px, rgba(38, 145, 213, .2) 17px 20px, transparent 21px 42px),
-        linear-gradient(90deg, transparent 0%, rgba(37, 151, 218, .22) 38%, rgba(7, 73, 148, .5) 50%, rgba(37, 151, 218, .22) 62%, transparent 100%),
-        radial-gradient(ellipse 52% 9% at -10% 48%, rgba(76, 177, 229, .7) 0 11%, transparent 12%),
-        radial-gradient(ellipse 42% 7% at -12% 58%, rgba(7, 73, 148, .44) 0 12%, transparent 13%),
-        radial-gradient(ellipse 52% 9% at 110% 48%, rgba(7, 73, 148, .62) 0 11%, transparent 12%),
-        radial-gradient(ellipse 42% 7% at 112% 58%, rgba(76, 177, 229, .5) 0 12%, transparent 13%),
-        #fff;
-    background-size: 180% 180%, 180% 100%, 145% 100%, 145% 100%, 145% 100%, 145% 100%, auto;
-    background-position: -120% 120%, -120% 0, -48% 0, -54% 0, 148% 0, 154% 0, 0 0;
-    animation: intro-water-surge 4.6s cubic-bezier(.22, 1, .36, 1) .15s both
-}
-
-.intro-top span,
-.intro-top button,
-.intro-footer .btn {
-    display: none
-}
-
-.intro-scene {
-    width: 100%;
-    height: 100%;
-    display: block;
-    opacity: 1;
-    transform: scale(1);
-    transform-origin: center;
-    will-change: opacity, transform;
-    transition: opacity .7s cubic-bezier(.22, 1, .36, 1), transform .9s cubic-bezier(.22, 1, .36, 1)
-}
-
-/* Fresh wordmark-led reveal. The supplied SVG scene stays out of this version. */
-.intro-stage::before,
-.intro-stage::after {
-    position: absolute;
-    z-index: 1;
-    left: 0;
-    width: 100%;
-    text-align: center;
-    pointer-events: none;
-    color: var(--blue);
-    transition: opacity .45s ease, transform .65s cubic-bezier(.22, 1, .36, 1)
-}
-
-.intro-stage::before {
-    content: 'MANDAADI';
-    top: 37%;
-    font-size: clamp(42px, 13vw, 78px);
-    line-height: 1;
-    font-weight: 950;
-    letter-spacing: .02em;
-    transform: translateY(34px);
-    opacity: 0;
-    text-shadow: 0 5px 0 rgba(7, 73, 148, .08);
-    animation: intro-word-sequence 3.9s cubic-bezier(.16, 1.4, .3, 1) .2s both
-}
-
-.intro-stage::after {
-    content: 'FRESH SEAFOODS';
-    top: 54%;
-    color: #1e2b36;
-    font-size: clamp(11px, 3vw, 16px);
-    font-weight: 850;
-    letter-spacing: .22em;
-    transform: translateY(20px);
-    opacity: 0;
-    animation: intro-sub-sequence 3.2s cubic-bezier(.22, 1, .36, 1) .7s both
-}
-
-.intro-stage .intro-scene {
-    display: none
-}
-
-.intro-final {
-    animation: intro-logo-rise 1.35s cubic-bezier(.22, 1, .36, 1) 2.1s both
-}
-
-.intro.final .intro-stage::before,
-.intro.final .intro-stage::after {
-    opacity: 0;
-    transform: translateY(-10px) scale(.98)
-}
-
-.intro.final .intro-stage {
-    animation: none;
     background: #fff
 }
 
-.intro-progress {
-    display: none
+.intro-water {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none
 }
 
-@keyframes intro-water-surge {
-    0% { background-position: -140% 120%, -140% 0, -120% 0, -128% 0, 220% 0, 228% 0, 0 0; opacity: .25 }
-    35% { background-position: -15% 65%, 15% 0, 12% 0, 8% 0, 88% 0, 92% 0, 0 0; opacity: .95 }
-    55% { background-position: 40% 35%, 50% 0, 50% 0, 47% 0, 51% 0, 53% 0, 0 0; opacity: 1 }
-    100% { background-position: 145% -30%, 140% 0, 125% 0, 120% 0, -25% 0, -20% 0, 0 0; opacity: .2 }
+.intro-wordmark-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    text-align: center
 }
 
-@keyframes intro-word-sequence {
-    0% { opacity: 0; transform: translateY(34px) scale(.94) }
-    20% { opacity: 1; transform: translateY(0) scale(1.04) }
-    30% { transform: translateY(0) scale(1) }
-    35%, 58% { opacity: 1; transform: translateY(0) scale(1) }
-    72%, 100% { opacity: 0; transform: translateY(-18px) scale(.98) }
+.intro-emblem {
+    width: min(78%, 360px);
+    aspect-ratio: 1.55;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(22px) scale(.94);
+    transition: opacity .65s cubic-bezier(.22, 1, .36, 1) .58s, transform .75s cubic-bezier(.22, 1, .36, 1) .58s
 }
 
-@keyframes intro-sub-sequence {
-    0% { opacity: 0; transform: translateY(20px) }
-    25%, 62% { opacity: 1; transform: translateY(0) }
-    76%, 100% { opacity: 0; transform: translateY(-16px) }
+.intro-emblem img {
+    width: 100%;
+    height: auto;
+    clip-path: inset(2% 3% 38% 3%)
 }
 
-@keyframes intro-logo-rise {
-    from { opacity: 0; transform: translateY(42px) scale(.96) }
-    to { opacity: 1; transform: translateY(0) scale(1) }
+.intro-wordmark-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-top: -12px;
+    opacity: 0;
+    transform: translateY(16px) scale(.96);
+    transition: opacity .5s cubic-bezier(.22, 1, .36, 1), transform .5s cubic-bezier(.22, 1, .36, 1)
 }
 
-/* Keep the reveal focused on the boat only. The original logo is shown separately at the end. */
-.intro-scene .intro-ocean,
-.intro-scene .intro-brand,
-.intro-scene .intro-spray {
-    display: none
+.intro-wordmark-text b {
+    font-size: clamp(44px, 13vw, 72px);
+    line-height: .95;
+    letter-spacing: .02em;
+    font-weight: 900;
+    color: var(--navy)
 }
 
-.intro-scene .intro-approach-boat {
-    transform-origin: 260px 265px;
+.intro-wordmark-text span {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3.5px;
+    color: var(--blue)
+}
+
+.intro.wordmark .intro-wordmark-text,
+.intro.wordmark .intro-emblem {
+    opacity: 1;
+    transform: none
+}
+
+.intro.final .intro-wordmark-stage {
+    opacity: 0;
+    transition: opacity .45s ease
 }
 
 .intro-final {
     position: absolute;
     inset: 0;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
     gap: 8px;
-    opacity: 0;
-    transform: translateY(8px);
-    transition: opacity .7s cubic-bezier(.22, 1, .36, 1), transform .7s cubic-bezier(.22, 1, .36, 1);
     background: #fff;
-    will-change: opacity, transform;
-    text-align: center
+    text-align: center;
+    opacity: 0;
+    transform: translateY(10px) scale(.98);
+    transition: opacity .6s cubic-bezier(.22, 1, .36, 1), transform .6s cubic-bezier(.22, 1, .36, 1)
+}
+
+.intro.final .intro-final {
+    opacity: 1;
+    transform: none
 }
 
 .intro-final img {
     width: min(78%, 360px);
     height: auto;
-    max-height: 72%;
+    max-height: 70%;
     object-fit: contain
 }
 
@@ -1948,21 +1947,6 @@ small {
 .intro-final span {
     font-size: 12px;
     color: var(--muted)
-}
-
-.intro.final .intro-scene {
-    opacity: 0;
-    transform: scale(1.035)
-}
-
-.intro.final .intro-final {
-    opacity: 1;
-    transform: none
-}
-
-.intro.final .intro-final p,
-.intro.final .intro-final span {
-    display: none
 }
 
 .intro-footer {
@@ -1982,9 +1966,7 @@ small {
     height: 100%;
     width: 100%;
     transform-origin: left;
-    background: var(--blue);
-
-    animation: progress 4.8s linear both
+    background: var(--blue)
 }
 
 .intro-footer p {
@@ -1998,185 +1980,8 @@ small {
 }
 
 @media(prefers-reduced-motion:no-preference) {
-    .intro-ocean {
-        animation: intro-ocean 4.25s cubic-bezier(.22, 1, .36, 1) both
-    }
-
-    .intro-waves {
-        animation: intro-waves 3.2s ease-in-out infinite alternate
-    }
-
-    .intro-far-boat {
-        animation: intro-far-boat 1.6s ease-out both
-    }
-
-    .intro-approach-boat {
-        transform-origin: 260px 265px;
-        animation: intro-boat 1.25s cubic-bezier(.22, .61, .36, 1) .55s both;
-        will-change: transform, opacity
-    }
-
-    .intro-spray {
-        transform-origin: 260px 330px;
-        animation: intro-spray 1.2s ease-out 2.95s both
-    }
-
-    .intro-ribbons {
-        animation: intro-ribbons .75s cubic-bezier(.22, 1, .36, 1) 1.55s both
-    }
-
-    .intro-hull {
-        transform-origin: 260px 250px;
-        animation: intro-hull .8s cubic-bezier(.22, 1, .36, 1) 2.7s both
-    }
-
-    .intro-wordmark {
-        animation: intro-wordmark 1.1s cubic-bezier(.22, 1, .36, 1) .75s both
-    }
-
-    .intro-submark {
-        transform-origin: 260px 400px;
-        animation: intro-submark .7s cubic-bezier(.22, 1, .36, 1) 1.65s both
-    }
-}
-
-@keyframes intro-ocean {
-
-    0%,
-    50% {
-        opacity: 1
-    }
-
-    68%,
-    100% {
-        opacity: 0
-    }
-}
-
-@keyframes intro-waves {
-    from {
-        transform: translateX(0)
-    }
-
-    to {
-        transform: translateX(-20px)
-    }
-}
-
-@keyframes intro-far-boat {
-    0% {
-        opacity: .9;
-        transform: translate(395px, 214px) scale(1)
-    }
-
-    75% {
-        opacity: .85;
-        transform: translate(285px, 218px) scale(1.22)
-    }
-
-    100% {
-        opacity: 0;
-        transform: translate(260px, 220px) scale(1.3)
-    }
-}
-
-@keyframes intro-boat {
-
-    0%,
-    12% {
-        opacity: 0;
-        transform: translateY(-22px) scale(.18) rotate(-1.5deg)
-    }
-
-    30% {
-        opacity: 1
-    }
-
-    68% {
-        opacity: 1;
-        transform: translateY(2px) scale(.96) rotate(1deg)
-    }
-
-    84% {
-        opacity: 1;
-        transform: translateY(0) scale(1.02) rotate(0deg)
-    }
-
-    100% {
-        opacity: 0;
-        transform: translateY(-6px) scale(1.04) rotate(0deg)
-    }
-}
-
-@keyframes intro-spray {
-    0% {
-        opacity: 0;
-        transform: scaleX(.45)
-    }
-
-    35% {
-        opacity: .95;
-        transform: scaleX(1)
-    }
-
-    75% {
-        opacity: .75;
-        transform: scaleX(1.12)
-    }
-
-    100% {
-        opacity: 0;
-        transform: scaleX(1.18)
-    }
-}
-
-@keyframes intro-ribbons {
-    from {
-        opacity: 0;
-        clip-path: inset(0 100% 0 0)
-    }
-
-    to {
-        opacity: 1;
-        clip-path: inset(0 0 0 0)
-    }
-}
-
-@keyframes intro-hull {
-    from {
-        opacity: 0;
-        transform: translateY(14px) scale(.92)
-    }
-
-    to {
-        opacity: 1;
-        transform: none
-    }
-}
-
-@keyframes intro-wordmark {
-    from {
-        opacity: 0;
-        clip-path: inset(100% 0 0 0);
-        transform: translateY(12px)
-    }
-
-    to {
-        opacity: 1;
-        clip-path: inset(0 0 0 0);
-        transform: none
-    }
-}
-
-@keyframes intro-submark {
-    from {
-        opacity: 0;
-        transform: scaleX(.82)
-    }
-
-    to {
-        opacity: 1;
-        transform: none
+    .intro-progress i {
+        animation: progress 4.8s linear both
     }
 }
 
